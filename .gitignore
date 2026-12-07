@@ -1,0 +1,15 @@
+# Executável gerado pelo build.bat
+*.exe
+*.pdb
+
+# Medições e relatórios (contêm nome da rede e IPs)
+*.csv
+*.pdf
+relatorio*.html
+dados/
+relatorios/
+
+# Arquivos auxiliares
+*.webp
+.claude/
+.env

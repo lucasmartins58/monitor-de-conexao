@@ -1,0 +1,73 @@
+MONITOR DE CONEXÃO
+==================
+
+O que faz
+---------
+Envia um ping por segundo (padrão: 8.8.8.8) pelo período que você escolher,
+identifica sozinho a rede em que o computador está (nome do Wi-Fi ou da rede
+cabeada) e gera um relatório detalhado em PDF (e HTML) com:
+  - pacotes perdidos, quedas e as horas com mais perdas;
+  - variação de latência (jitter), oscilações e as horas com mais variação;
+  - gráfico da latência ao longo de cada dia;
+  - resumo por hora e por dia;
+  - separação por rede: cada rede tem sua própria seção no relatório;
+  - IP que a máquina recebeu da rede e o gateway (roteador), com o horário
+    de cada troca caso o IP mude durante o teste.
+
+Como usar
+---------
+1. Copie o arquivo MonitorConexao.exe para o computador (pendrive, e-mail, etc.).
+   Não precisa instalar nada.
+2. Dê dois cliques nele.
+3. Escolha o horário de término (ou marque "Sem horário") e clique em
+   "Iniciar teste".
+4. Pode fechar a janela: durante um teste, o app continua rodando em segundo
+   plano, com um ícone na área de notificação (perto do relógio).
+   - Clique no ícone para abrir a janela de novo.
+   - Clique com o botão direito para gerar o relatório, parar o teste ou sair.
+   - Se o ícone não aparecer, clique na setinha ^ ao lado do relógio. Dá para
+     arrastá-lo de lá para a barra, para ele ficar sempre visível.
+   Sem teste em andamento, fechar a janela encerra o app.
+5. No horário programado o relatório é gerado e aberto automaticamente.
+   Você também pode gerá-lo a qualquer momento em "Relatório do teste atual".
+
+Abrir o app de novo enquanto ele já está rodando só traz a janela de volta;
+não cria um segundo teste.
+
+Testes de vários dias
+---------------------
+Cada teste gera um arquivo de medição. Para um relatório de vários dias,
+clique em "Juntar arquivos salvos..." e selecione todos os arquivos (Ctrl+A).
+Se os arquivos forem de redes diferentes, o relatório traz um comparativo
+e uma seção completa para cada rede.
+
+Onde ficam os arquivos
+----------------------
+Documentos\Monitor de Conexao\dados       (medições, um .csv por teste)
+Documentos\Monitor de Conexao\relatorios  (relatórios em PDF e HTML)
+
+Requisitos e observações
+------------------------
+- Windows 10 ou 11 (usa só o que já vem no Windows). Não roda em Mac ou Linux.
+- O PDF é gerado com o Microsoft Edge ou o Google Chrome. Sem nenhum dos dois,
+  o relatório sai só em HTML (abre em qualquer navegador e pode ser impresso).
+- Enquanto testa, o app impede o computador de entrar em suspensão por
+  inatividade. Fechar a tampa do notebook ainda suspende o computador.
+- Em alguns Windows 11, ver o nome do Wi-Fi exige que a "Localização" esteja
+  ativada. Sem ela, o app usa o nome do perfil de rede do Windows, que pode
+  vir com um número no final (ex.: "MinhaRede 2").
+- Na primeira execução o Windows pode mostrar o aviso "O Windows protegeu o
+  computador", porque o app não tem assinatura digital. Clique em
+  "Mais informações" > "Executar assim mesmo".
+
+Recompilar (opcional)
+---------------------
+Com o MonitorConexao.cs, o build.bat e a pasta assets juntos, rode build.bat.
+O executável já leva os ícones dentro dele; para usar o app basta o .exe.
+
+Ícones e visual
+---------------
+assets\originais\  imagens originais (logo, pacote do painel, escudo).
+assets\*.png, app.ico  ícones prontos, gerados a partir das originais.
+Para trocar uma imagem: substitua o arquivo em assets\originais (mesmo nome,
+em PNG 1254x1254), rode assets\gerar_icones.bat e depois build.bat.
