@@ -105,8 +105,8 @@ flowchart LR
 
 1. Clone o repositório:
    ```powershell
-   git clone https://github.com/lucasmartins58/MEDIDOR_VELOCIDADE.git
-   cd MEDIDOR_VELOCIDADE
+   git clone https://github.com/lucasmartins58/monitor-de-conexao.git
+   cd monitor-de-conexao
    ```
 2. Compile (gera `MonitorConexao.exe` na mesma pasta):
    ```powershell
